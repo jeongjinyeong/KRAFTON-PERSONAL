@@ -42,8 +42,24 @@ def is_palindrome(s):
     # 방법1: 문자열을 뒤집어서 비교 ([::-1] 사용)
     # 방법2: 양 끝 인덱스를 이용한 투 포인터 방식
     pass
-    
-    #return False
+
+    s = s
+    alnum = ""
+    lower_str = ""
+    for c in s:
+        if c.isalnum():
+           alnum = alnum + c
+
+    for c in alnum:
+        if c>='A' and c<='Z':
+            lower_str = lower_str + chr(ord(c) + ord('a')-ord('A'))
+        else:
+            lower_str = lower_str + c
+            
+    if lower_str == lower_str[::-1]:
+        return True
+
+    return False
 
 # 테스트 케이스
 if __name__ == "__main__":

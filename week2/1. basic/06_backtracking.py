@@ -107,7 +107,6 @@ combinations(n, k) -> list[list[int]]
 ==============================================================================
 """
 
-
 def combinations(n: int, k: int) -> list:
     """
     1 부터 n 까지 숫자 중 k 개를 선택하는 모든 조합을 반환합니다.
@@ -129,7 +128,6 @@ def combinations(n: int, k: int) -> list:
             start: 이번에 시도해볼 수 있는 가장 작은 숫자
             current_combination: 지금까지 골라 둔 숫자들 (탐색 중)
         """
-
         # ──────────────────────────────────────────────────────────────────
         # [Level 1] 종료 조건 (Base Case)
         # ──────────────────────────────────────────────────────────────────
@@ -141,9 +139,9 @@ def combinations(n: int, k: int) -> list:
         # - 복사본 만드는 방법: list(current_combination)  또는 current_combination[:]
         #
         # TODO(Level 1): 아래 두 줄을 직접 작성하세요.
-        # if len(current_combination) == ...:
-        #     result.append(...)
-        #     return
+        if len(current_combination) == k:
+            result.append(list(current_combination))
+            return
         pass  
 
         # ──────────────────────────────────────────────────────────────────
@@ -155,6 +153,7 @@ def combinations(n: int, k: int) -> list:
         #
         # TODO(Level 2): 아래 한 줄을 작성하세요.
         pass
+        for num in range(start, n+1):
 
             # ──────────────────────────────────────────────────────────────
             # [Level 3] 백트래킹 3단계
@@ -165,9 +164,9 @@ def combinations(n: int, k: int) -> list:
             #   3) 취소(Unchoose): current_combination 의 마지막 요소를 제거
             #
             # TODO(Level 3): 아래 세 줄을 작성하세요.
-            # current_combination.append(...)
-            # backtrack(..., current_combination)
-            # current_combination.pop()
+            current_combination.append(num)
+            backtrack(num+1, current_combination)
+            current_combination.pop()
 
     # 처음 호출: 시작 숫자는 1, 지금까지 고른 숫자는 비어 있음
     backtrack(1, [])

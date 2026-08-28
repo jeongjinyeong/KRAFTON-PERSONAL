@@ -38,7 +38,7 @@ def rotate_matrix_90(matrix):
     Args:
         matrix: N x N 2차원 리스트
     
-    Returns:
+    Returns:   
         회전된 2차원 리스트
     """
     n = len(matrix)
@@ -49,6 +49,13 @@ def rotate_matrix_90(matrix):
     # TODO: 원본 배열의 각 요소를 회전된 위치에 배치하세요
     # 힌트: (i, j) 위치의 요소는 회전 후 (j, n-1-i) 위치로 이동
     pass
+
+    matrix = matrix
+    rotated = [[0]*n for _ in range(n)]
+
+    for i in range(n):
+        for j in range(n)                   :
+            rotated[i][j] = matrix[n-1-j][i]
     
     return rotated
 

@@ -49,7 +49,16 @@ def find_above_average_students(students):
     
     # TODO: 평균 이상인 학생들의 이름을 리스트로 추출하세요
     pass
-    
+
+    score = 0
+    above_average_students = []
+    for student in students:
+        score += student['score']
+    average = score / len(students)
+    for student in students:
+        if student['score']>=average:
+            above_average_students.append(student['name'])
+            
     return average, above_average_students
 
 # 테스트 케이스
