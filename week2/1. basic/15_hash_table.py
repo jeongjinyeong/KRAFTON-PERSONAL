@@ -41,10 +41,17 @@ def manage_grades(students):
         평균, 최고점 학생 이름, 최고점
     """
     # TODO: 평균 점수 계산
+    average = sum(students.values())/len(students)
     pass
     
     
     # TODO: 최고 점수 학생 찾기
+    top_score = 0
+    top_student = ""
+    for student, score in students.items():
+        if score > top_score:
+            top_student = student
+            top_score = score
     pass
     
     return average, top_student, top_score
@@ -61,6 +68,9 @@ def find_student_score(students, name):
         점수 (없으면 None)
     """
     # TODO: students에서 name 찾기
+    if name in students.keys():
+        return students[name]
+    return None
     pass
 
 # 테스트 케이스

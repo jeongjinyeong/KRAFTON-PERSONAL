@@ -36,7 +36,12 @@ def gcd(a, b):
     """
     # TODO: 유클리드 호제법 구현
     # base case: b가 0이면 a 반환
-    # recursive를 이용 
+    # recursive를 이용
+    if a < b:
+        a, b = b, a
+    if b==0:
+        return a
+    return int(gcd(b, a%b))
     pass
 
 def gcd_iterative(a, b):
@@ -51,6 +56,16 @@ def gcd_iterative(a, b):
     """
     # TODO: 반복문으로 구현
     # b가 0이 될 때까지 반복
+    a, b = a, b
+    if b==0:
+        return int(a)
+    
+    r = 0
+    while b!=0:
+        r = a%b
+        a = b
+        b = r
+    return int(a)
     pass
 
 def lcm(a, b):
@@ -64,6 +79,7 @@ def lcm(a, b):
         최소공배수
     """
     # TODO: LCM 계산
+    return int((a*b)/gcd(a, b))
     pass
 
 def extended_gcd(a, b):
@@ -81,8 +97,17 @@ def extended_gcd(a, b):
     # base case: b가 0이면 (a, 1, 0) 반환    
     # recursive case
     # 역추적하며 x, y 계산
+    a, b = a, b
+    if a < b:
+        a, b = b, a
+    if b==0:
+        return (a, 1, 0)
+    
+    g, x, y = extended_gcd(b, a%b)
+    return g, y, x-int(a//b)*y
     pass
 
+from math import sqrt
 def is_prime(n):
     """
     소수 판별
@@ -97,6 +122,16 @@ def is_prime(n):
     # n이 2보다 작으면 False
     # 2부터 sqrt(n)까지 나누어 떨어지는지 확인    
     # 3부터 sqrt(n)까지 홀수만 확인
+    if n<2:
+        return False
+    for num in range(2, int(sqrt(n))+1):
+        if not n%num:
+            return False
+    for num in range(3, int(sqrt(n))+1):
+        if num%2:
+            if not n%num:
+                return False
+    return True
     pass 
 
 # 테스트 케이스
