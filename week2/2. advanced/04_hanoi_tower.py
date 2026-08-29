@@ -60,8 +60,13 @@
 def hanoi_count(n: int) -> int:
     """N 개의 원반을 옮기는 데 필요한 최소 이동 횟수( = 2^N - 1) 를 반환"""
     # TODO: 2^N - 1 을 정수로 반환하세요.
+    return int(pow(2, n)-1)
     pass
 
+def move(n, src, dst, via):
+    if n==1:
+        return [(src, dst)]
+    return move(n-1, src, via, dst)+[(src,dst)]+move(n-1, via, dst, src)
 
 def hanoi_moves(n: int) -> list:
     """
@@ -73,6 +78,9 @@ def hanoi_moves(n: int) -> list:
     """
     # TODO: N > 20 또는 N == 0 인 경우 [] 를 반환하세요.
     # TODO: 그 외에는 재귀로 이동 순서를 만들어 반환하세요.
+    if n>20 or n==0:
+        return []
+    return move(n, 1, 3, 2)
     pass
 
 

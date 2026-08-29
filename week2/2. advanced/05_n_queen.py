@@ -54,7 +54,6 @@ N = 8 -> 92      (전통적인 "8-Queens 문제" 의 답)
 - row 가 N 에 도달했다는 것은 모든 행을 무사히 채웠다는 의미이므로 1가지 경우.
 """
 
-
 def n_queens(n: int) -> int:
     """
     N x N 체스판에 N 개의 퀸을 서로 공격하지 않도록 배치하는 경우의 수를 반환.
@@ -68,6 +67,36 @@ def n_queens(n: int) -> int:
     #       ...
     #   place(0)
     #   return count
+    cols = {}
+    result = []
+    def check(row, col):
+        for k in cols:
+            if cols[k]==col:
+                return False
+            if abs(cols[k]-col)==abs(int(k)-row):
+                return False
+        return True
+    
+    def place(count):
+        if count == n:
+            result.append('dummy')
+            return
+
+        for i in range(n):
+            if str(i) in cols:
+                  continue
+            for j in range(n):
+                if check(i, j):
+                    cols[str(i)] = j
+                    place(count+1)
+                    del cols[str(i)]
+            if str(i) not in cols:
+                return 
+        return
+
+    place(0)
+    
+    return len(result)
     pass
 
 
