@@ -40,12 +40,21 @@ def topological_sort(vertices, edges):
         위상 정렬 순서
     """
     # TODO: 그래프와 진입 차수 초기화
+    graph = {}
+    for i in range(vertices):
+        graph[i] = []
     pass
     
     # TODO: 그래프 구성 및 진입 차수 계산
+    for s, e in edges:
+            graph[e].append(s)
     pass
     
     # TODO: 진입 차수가 0인 정점들을 큐에 추가
+    queue = deque()
+    for i in range(vertices):
+        if not graph[i]:
+            queue.append(i)
     pass
     
     result = []
@@ -53,6 +62,14 @@ def topological_sort(vertices, edges):
     # TODO: 큐가 빌 때까지 반복
     ## 큐에서 정점 꺼내기
     ## 인접한 정점들의 진입 차수 감소
+    while queue:
+        node = queue.popleft()
+        result.append(node)
+        for key, val in graph.items():
+            if node in val:
+                val.remove(node)
+                if not val:
+                    queue.append(key)
     pass
     
     return result

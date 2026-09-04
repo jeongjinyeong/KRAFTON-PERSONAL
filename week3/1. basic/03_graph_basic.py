@@ -41,6 +41,14 @@ def create_graph(vertices, edges, directed=False):
         그래프 딕셔너리
     """
     # TODO: 빈 그래프 초기화
+    graph = {}
+    for v in range(vertices):
+        graph[v] = []
+    for e in edges:
+        graph[e[0]].append(e[1])
+        if not directed:
+            graph[e[1]].append(e[0])
+
     pass
     
     # TODO: 간선 추가

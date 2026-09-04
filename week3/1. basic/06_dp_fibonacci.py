@@ -7,7 +7,7 @@
 
 입력:
 - n: 구하고자 하는 피보나치 수의 인덱스
-
+c
 출력:
 - n번째 피보나치 수
 
@@ -92,7 +92,18 @@ def fibonacci_memo(n, memo=None):
     
     # TODO: 재귀 호출하여 계산하고 memo에 저장
     pass
+    if memo is None:
+        memo = {}
+    if n in memo:
+        return memo[n]
+    if n==0:
+        memo[0] = 0
+        return memo[0]
+    if n==1:
+        memo[1] = 1
+        return memo[1]
     
+    memo[n] = fibonacci_memo(n-1, memo)+fibonacci_memo(n-2,memo)
     return memo[n]
 
 # 테스트 케이스

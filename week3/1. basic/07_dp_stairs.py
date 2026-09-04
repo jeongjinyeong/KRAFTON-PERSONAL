@@ -50,9 +50,15 @@ def climb_stairs(n):
     
     
     # TODO: dp 배열 생성 및 초기화
+    dp = []
+    dp.append(0)
+    dp.append(1)
+    dp.append(2)
     pass
     
     # TODO: 작은 문제부터 차례로 계산
+    for i in range(3, n+1):
+        dp.append(dp[i-1]+dp[i-2])
     pass
     
     return dp[n]

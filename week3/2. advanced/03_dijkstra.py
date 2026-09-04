@@ -79,6 +79,34 @@ def dijkstra(n: int, edges: list, start: int) -> list:
     # TODO: dist 를 INF 로 초기화하고 dist[start] = 0
     # TODO: 우선순위 큐(heapq)로 BFS-like 최단경로 탐색
     # TODO: dist 반환
+    dist = [INF]*n
+    visited = [0]*n
+
+    dist[start] = 0
+    visited[start]=1
+    for e in edges:
+        if e[0]==start:
+            dist[e[1]] = e[2]
+
+    while 0 in visited:
+            min_idx=-1
+            for idx, d in enumerate(dist):
+                if not visited[idx]:
+                    if min_idx==-1:
+                        min_idx=idx
+                    elif dist[min_idx]>d:
+                        min_idx=idx
+
+            for e in edges:
+                if e[0]==min_idx:
+                    if dist[e[1]]>dist[e[0]]+e[2]:
+                        dist[e[1]]=dist[e[0]]+e[2]
+
+            visited[min_idx]=1
+
+    return dist
+
+
     pass
 
 
